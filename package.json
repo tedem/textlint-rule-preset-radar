@@ -43,7 +43,7 @@
     "prepare": "solo install"
   },
   "dependencies": {
-    "@tedem/commitlint-plugin-radar": "^0.2.0"
+    "@tedem/commitlint-plugin-radar": "^0.3.0"
   },
   "devDependencies": {
     "@tedem/solo": "^0.2.0",
