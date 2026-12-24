@@ -1,6 +1,6 @@
 {
   "name": "@tedem/textlint-rule-preset-radar",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "textlint rules that hold documents to one writing style: American English, colons, commas, headings, lists, numbers, dates, and more",
   "keywords": [
     "textlint",
