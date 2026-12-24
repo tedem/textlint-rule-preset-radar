@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="816" viewBox="0 0 1280 816">
+  <rect width="1280" height="816" fill="#000"/>
+  <text x="93" y="132" font-size="58" font-weight="600" letter-spacing="-1.8" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">It reads the words. And the commas.</text>
+  <rect x="96" y="196" width="1088" height="540" rx="32" fill="#1c1c1e"/>
+  <text x="136" y="245.0" font-size="27" font-weight="600" letter-spacing="-.4" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Capital after a colon</text>
+  <text x="136" y="276.0" font-size="20" font-weight="500" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Where a full sentence follows</text>
+  <text x="458" y="259.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#a1a1a6" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>Note: </tspan><tspan fill="#ffb340" font-weight="600" text-decoration="underline">it</tspan><tspan> restarts.</tspan></text>
+  <path d="M762 250.0h19m-8 -8l8 8l-8 8" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="816" y="259.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#fff" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>Note: </tspan><tspan fill="#30d158" font-weight="600">It</tspan><tspan> restarts.</tspan></text>
+  <path d="M136 304H1184" stroke="#38383a" stroke-width="1.5"/>
+  <text x="136" y="353.0" font-size="27" font-weight="600" letter-spacing="-.4" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Serial comma</text>
+  <text x="136" y="384.0" font-size="20" font-weight="500" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Before the last item of a list</text>
+  <text x="458" y="367.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#a1a1a6" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>Red, </tspan><tspan fill="#ffb340" font-weight="600" text-decoration="underline">green and</tspan><tspan> blue</tspan></text>
+  <path d="M762 358.0h19m-8 -8l8 8l-8 8" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="816" y="367.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#fff" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>Red, </tspan><tspan fill="#30d158" font-weight="600">green, and</tspan><tspan> blue</tspan></text>
+  <path d="M136 412H1184" stroke="#38383a" stroke-width="1.5"/>
+  <text x="136" y="461.0" font-size="27" font-weight="600" letter-spacing="-.4" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Headings like sentences</text>
+  <text x="136" y="492.0" font-size="20" font-weight="500" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Only names keep their capitals</text>
+  <text x="458" y="475.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#a1a1a6" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>Getting </tspan><tspan fill="#ffb340" font-weight="600" text-decoration="underline">Started</tspan></text>
+  <path d="M762 466.0h19m-8 -8l8 8l-8 8" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="816" y="475.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#fff" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>Getting </tspan><tspan fill="#30d158" font-weight="600">started</tspan></text>
+  <path d="M136 520H1184" stroke="#38383a" stroke-width="1.5"/>
+  <text x="136" y="569.0" font-size="27" font-weight="600" letter-spacing="-.4" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Dates in full</text>
+  <text x="136" y="600.0" font-size="20" font-weight="500" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">No month is cut short</text>
+  <text x="458" y="583.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#a1a1a6" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan fill="#ffb340" font-weight="600" text-decoration="underline">Dec</tspan><tspan> 23, 2026</tspan></text>
+  <path d="M762 574.0h19m-8 -8l8 8l-8 8" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="816" y="583.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#fff" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan fill="#30d158" font-weight="600">December</tspan><tspan> 23, 2026</tspan></text>
+  <path d="M136 628H1184" stroke="#38383a" stroke-width="1.5"/>
+  <text x="136" y="677.0" font-size="27" font-weight="600" letter-spacing="-.4" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Small numbers in words</text>
+  <text x="136" y="708.0" font-size="20" font-weight="500" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">From zero through nine</text>
+  <text x="458" y="691.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#a1a1a6" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>It found </tspan><tspan fill="#ffb340" font-weight="600" text-decoration="underline">5</tspan><tspan> errors.</tspan></text>
+  <path d="M762 682.0h19m-8 -8l8 8l-8 8" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="816" y="691.0" font-size="26" font-weight="500" letter-spacing="-.3" fill="#fff" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan>It found </tspan><tspan fill="#30d158" font-weight="600">five</tspan><tspan> errors.</tspan></text>
+</svg>

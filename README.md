@@ -1,5 +1,7 @@
 # @tedem/textlint-rule-preset-radar
 
+![radar catches what is off in the writing of a document: a page with one orange word on a teal radar screen, and a label that turns "colour" into "color"](.github/assets/social-preview.png)
+
 **radar reads your documents and tells you what is off in the writing.** It checks Markdown and plain text for one writing style: American English, the serial comma, a capital letter after a colon only where a full sentence follows, headings in sentence case, and dates and numbers written one way.
 
 ```text
@@ -140,6 +142,8 @@ The colour of the old logo stays.
 - the title of a page in a link to another site, and what comes after the colon in a title such as "Part 1: The server"
 
 ## Rules
+
+![Five examples, each with its problem marked and the same text put right. Capital after a colon: "Note: it restarts." becomes "Note: It restarts." Serial comma: "Red, green and blue" becomes "Red, green, and blue". Headings like sentences: "Getting Started" becomes "Getting started". Dates in full: "Dec 23, 2026" becomes "December 23, 2026". Small numbers in words: "It found 5 errors." becomes "It found five errors."](.github/assets/rules.png)
 
 ### `capital-after-colon`
 
