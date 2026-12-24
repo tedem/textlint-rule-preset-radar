@@ -334,7 +334,7 @@ Options:
 
 ### `turkish-comma`
 
-**Why:** Turkish has no comma before "ve" or "veya".
+**Why:** Turkish has no comma before _ve_ or _veya_.
 
 | Fails | Passes |
 | --- | --- |
