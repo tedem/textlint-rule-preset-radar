@@ -1,0 +1,62 @@
+{
+  "name": "@tedem/textlint-rule-preset-radar",
+  "version": "0.0.0",
+  "description": "textlint rules that hold documents to one writing style: American English, colons, commas, headings, lists, numbers, dates, and more",
+  "keywords": [
+    "textlint",
+    "textlintrule",
+    "textlint-rule-preset",
+    "writing-style",
+    "american-english",
+    "markdown",
+    "lint"
+  ],
+  "license": "MIT",
+  "author": "tedem",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tedem/textlint-rule-preset-radar.git"
+  },
+  "homepage": "https://github.com/tedem/textlint-rule-preset-radar#readme",
+  "bugs": "https://github.com/tedem/textlint-rule-preset-radar/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "files": [
+    "src",
+    "types"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "types:check": "tsc --noEmit",
+    "prepublishOnly": "npm run types:check && npm test",
+    "prepare": "solo install"
+  },
+  "dependencies": {
+    "@tedem/commitlint-plugin-radar": "^0.2.0"
+  },
+  "devDependencies": {
+    "@tedem/solo": "^0.2.0",
+    "@textlint/kernel": "^16.2.1",
+    "@textlint/textlint-plugin-markdown": "^16.2.1",
+    "@textlint/textlint-plugin-text": "^16.2.1",
+    "@types/node": "^26.6.12",
+    "textlint": "^16.2.1",
+    "textlint-filter-rule-comments": "^1.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
