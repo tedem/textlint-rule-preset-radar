@@ -7,7 +7,7 @@ import { ORDINARY_NAMES } from './defaults.js';
 /** @typedef {import('../types/index.js').Block} Block */
 /** @typedef {import('../types/index.js').Facts} Facts */
 /** @typedef {{ type: string, raw: string, range: readonly [number, number], value?: string, children?: Node[], ordered?: boolean, url?: string }} Node */
-/** @typedef {{ text: string, plain: string, starts: number[], ends: number[], masked: boolean[], links: { from: number, to: number }[] }} Draft */
+/** @typedef {{ text: string, plain: string, starts: number[], ends: number[], masked: boolean[], links: { from: number, to: number }[], marks: number[] }} Draft */
 
 /** What these hold is code, an address, someone else's text, or for a program. */
 const SKIPPED = new Set(['BlockQuote', 'CodeBlock', 'Html', 'HtmlBlock', 'Definition', 'yaml', 'toml', 'Yaml', 'Comment']);
@@ -39,7 +39,10 @@ const ADDRESS = /\b[a-z][\w+.-]*:\/\/[^\s<>`]*[^\s<>`.,;:!?)"'”]|\b(?:www\.)[^
 const CALL = /\b[a-z][\w.]*\([^()\n]*\)/g;
 
 /** Finds a quotation. It ends at the end of its block at the latest. */
-export const QUOTATION = /"[^"\n]*"|“[^”\n]*”/g;
+export const QUOTATION = /"[^"\n]*"|„[^“”\n]*[“”]|“[^”\n]*”|«[^»\n]*»/g;
+
+/** Finds a typographic apostrophe or quotation mark. */
+const TYPOGRAPHIC = /[’‘´“”„«»]/g;
 
 /** Finds code in backticks, where the syntax tree doesn't show it, as in plain text. */
 const TICKED = /`[^`\n]+`/g;
@@ -48,7 +51,7 @@ const TICKED = /`[^`\n]+`/g;
 const WRONG = /^(?:fails?|wrong|not this|not|incorrect|bad|avoid|don['’]t|instead of|yanlış|böyle değil)$/i;
 
 /** @returns {Draft} */
-const draft = () => ({ text: '', plain: '', starts: [], ends: [], masked: [], links: [] });
+const draft = () => ({ text: '', plain: '', starts: [], ends: [], masked: [], links: [], marks: [] });
 
 /**
  * Adds a character. In `text`, a masked letter or figure is an "x", or an "X" for a capital.
@@ -182,6 +185,14 @@ function finish(to) {
   mask(to, TICKED, true);
   mask(to, ADDRESS);
   mask(to, CALL);
+
+  // The words of a quotation are exact, but the marks around it aren't, so their places are kept.
+  const quotations = [...to.text.matchAll(QUOTATION)].map(({ 0: found, index }) => ({ from: index, to: index + found.length - 1 }));
+
+  to.marks = [...to.text.matchAll(TYPOGRAPHIC)]
+    .map(({ index }) => index)
+    .filter((at) => !to.masked[at] && !quotations.some(({ from, to: end }) => from < at && at < end));
+
   mask(to, QUOTATION, true);
 
   return to;

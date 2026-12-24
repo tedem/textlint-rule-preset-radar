@@ -134,7 +134,7 @@ The colour of the old logo stays.
 - code, in backticks or in a block
 - web addresses, where a link leads, and a text that is also the name of its address, such as `[Github][]`
 - block quotes, which are someone else's words
-- text in quotation marks, which is exact. Only `quotation-marks` looks at the marks themselves.
+- text in quotation marks, which is exact. Only `quotation-marks` and the `quotes` part of `writing-style` look at the marks themselves.
 - words in italics, which are titles or words spoken of as words
 - names in bold in the middle of a sentence, such as that of a button
 - HTML and front matter
@@ -296,8 +296,11 @@ A year may stand there: "2026 was a good year."
 | `dashes` | one—two | one — two |
 | `ranges` | 10–20 | 10-20 |
 | `ellipses` | … | ... |
+| `quotes` | don’t, “Send” | don't, "Send" |
 
 The parts have the names that they have in `@tedem/commitlint-plugin-radar`. One of them differs: A commit message shortens a month, and a document never does. A word in capitals, as in "MUST NOT", is stressed on purpose and passes.
+
+`quotes` wants the straight marks of the keyboard, `'` (U+0027) and `"` (U+0022). It reads texts in every language, and all other parts read English only. The words between two typographic marks are exact and stay as they are. To let such marks pass, turn it off: `{ "quotes": false }`.
 
 ### `american-english`
 
@@ -341,7 +344,7 @@ It reads Turkish texts only.
 
 ## Languages
 
-The rules are for American English. A Turkish text gets three of them: `turkish-comma`, `heading-capitals`, and the `sentences` part of `capital-after-colon`. Texts in other languages are left alone, and so are paragraphs in another language inside an English text.
+The rules are for American English. A Turkish text gets four checks: `turkish-comma`, `heading-capitals`, the `sentences` part of `capital-after-colon`, and the `quotes` part of `writing-style`. Texts in other languages get only `quotes`, and so do paragraphs in another language inside an English text.
 
 The language of a file comes from the first of these that is there:
 
@@ -385,7 +388,7 @@ The rules read words. What needs an understanding of the text, they leave to you
 - whether plain text shows titles and words in quotation marks, since it has no italics
 - whether `API's` is a possessive or a plural, except before a verb such as _are_
 - whether a word they don't know is a name, a verb, or a noun, so some sentences and headings pass that shouldn't
-- in Turkish, everything but the three checks above
+- in Turkish, everything but the [four checks](#languages) it gets
 
 The [shared contributing rules](https://github.com/tedem/.github/blob/main/CONTRIBUTING.md) show the whole style.
 

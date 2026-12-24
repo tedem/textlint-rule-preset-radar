@@ -301,6 +301,76 @@ describe('writing-style', () => {
   });
 });
 
+describe('the marks of `quotes`', () => {
+  check('writing-style', {
+    wrong: {
+      'It doesn’t work.': "write ' (U+0027), not ’: doesn’t",
+      'It doesn´t work.': "write ' (U+0027), not ´: doesn´t",
+      'Click “Send” now.': 'write " (U+0022), not “: “Send”\nwrite " (U+0022), not ”: “Send”',
+      'Click „Send“ now.': 'not „: „Send“\nwrite " (U+0022), not “: „Send“',
+      'Click «Send» now.': 'not «: «Send»\nwrite " (U+0022), not »: «Send»',
+      'Click “`send`” now.': 'not “: “`send`”',
+      '- It’s here': 'It’s',
+      '# It’s here': 'It’s',
+      '| It’s here |\n| --- |\n| Text |': 'It’s',
+      'Sunucu İstanbul’da çalışıyor ve bu yeterli.': 'İstanbul’da',
+      'Das ist nicht der „Server“ und die Datei ist nicht da.': '„Server“',
+    },
+    right: [
+      'It doesn\'t work. Click "Send" now.',
+      'Replace `’`, `“`, and `«`.',
+      'The page says "it’s “here”".',
+      'He read *It’s here* again.',
+      '> It’s here.',
+      '```\nit’s “here”\n```',
+      'See https://example.com/it’s for more.',
+    ],
+  });
+
+  test('leave the words between them alone', async () => {
+    for (const [open, close] of ['“”', '„“', '„”', '«»']) {
+      expect(await found('writing-style', `The page says ${open}it’s okay…${close} there.`)).toHaveLength(2);
+      expect(await found('writing-style', `The page says ${open}it’s okay…${close} there.`, { quotes: false })).toEqual([]);
+    }
+  });
+
+  test('are the only part that reads other languages', async () => {
+    const source = 'Bu dosya e.g. 3 p.m. için, sunucu ise İstanbul’da…';
+
+    expect(await found('writing-style', source, { language: 'tr' })).toHaveLength(1);
+    expect(await found('writing-style', source, { language: 'de' })).toHaveLength(1);
+  });
+
+  test('take a level and exceptions of their own', async () => {
+    const [message] = await lint('It’s here.', { options: { 'writing-style': { quotes: 'warning' } } });
+
+    expect(message?.severity).toBe(1);
+    expect(await found('writing-style', 'L’Atelier is here.', { quotes: { ignore: ['L’Atelier'] } })).toEqual([]);
+  });
+
+  test('are read in plain text', async () => {
+    expect(await found('writing-style', 'It’s `it’s` here.', {}, 'notes.txt')).toHaveLength(1);
+  });
+
+  test.each([
+    ['It doesn’t work.', "It doesn't work."],
+    ['Click “Send” or „Save“ or «Open».', 'Click "Send" or "Save" or "Open".'],
+    ['The page says “it’s okay…” there.', 'The page says "it’s okay…" there.'],
+    ['Click **“Send”** now.', 'Click **"Send"** now.'],
+    ['It should’ve worked.', 'It should have worked.'],
+    ['İstanbul’da “Gönder” düğmesine bas ve bekle.', "İstanbul'da \"Gönder\" düğmesine bas ve bekle."],
+  ])('are corrected: %s', async (wrong, right) => {
+    expect(await fix(wrong, { options: { 'writing-style': {} } })).toBe(right);
+  });
+
+  test('are left to a person where a straight one stands between them', async () => {
+    const source = 'The page says “click "Send" now” there.';
+
+    expect(await found('writing-style', source)).toHaveLength(2);
+    expect(await fix(source, { options: { 'writing-style': {} } })).toBe(source);
+  });
+});
+
 describe('american-english', () => {
   check('american-english', {
     wrong: {

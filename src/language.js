@@ -1,4 +1,5 @@
-// Tells which language a text is in. Only English and Turkish are checked.
+// Tells which language a text is in. Other languages than English and Turkish
+// are only told apart from them.
 
 /** @typedef {import('../types/index.js').Language} Language */
 

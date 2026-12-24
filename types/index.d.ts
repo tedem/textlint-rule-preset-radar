@@ -3,7 +3,7 @@ export type Pattern = string | RegExp;
 
 export type Severity = 'info' | 'warning' | 'error';
 
-/** What language a text is in. Only the first two are checked. */
+/** What language a text is in. Of a text in another one, only the marks of `quotes` are checked. */
 export type Language = 'en' | 'tr' | 'other';
 
 /** The options that every rule has. */
@@ -46,7 +46,8 @@ export type StyleKind =
   | 'unusualContractions'
   | 'dashes'
   | 'ranges'
-  | 'ellipses';
+  | 'ellipses'
+  | 'quotes';
 
 export type WritingStyleOptions = CommonOptions & { [K in StyleKind]?: Switch };
 
@@ -162,6 +163,8 @@ export interface Block {
   masked: boolean[];
   /** Where the text of each link stands. */
   links: { from: number; to: number }[];
+  /** Where typographic apostrophes and quotation marks stand, except inside exact text. */
+  marks: number[];
   node: { type: string; raw: string; range: readonly [number, number] };
 }
 

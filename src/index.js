@@ -23,7 +23,10 @@ const LISTS = ['names', 'add', 'remove'];
 
 /** @type {import('../types/index.js').Preset['rules']} */
 export const rules = {
-  'writing-style': ruleOf('writing-style', styleProblems, { kinds: Object.keys(STYLE) }),
+  'writing-style': ruleOf('writing-style', styleProblems, {
+    kinds: Object.keys(STYLE),
+    languages: ['en', 'tr', 'other'],
+  }),
   'american-english': ruleOf('american-english', britishProblems, { options: ['patterns', 'add'] }),
   'names-spelled-by-makers': ruleOf('names-spelled-by-makers', nameProblems, { options: [...LISTS, 'aliases'] }),
   'serial-comma': ruleOf('serial-comma', commaProblems),

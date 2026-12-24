@@ -4,7 +4,7 @@ import { britishProblem, commaProblem, nameProblem, numberProblem } from '@tedem
 import * as defaults from './defaults.js';
 import { hasInnerClause, isPhrase, isThird, isTurkishSentence, mainVerb, tokensOf } from './grammar.js';
 import { patternOf } from './pattern.js';
-import { sentencesOf } from './text.js';
+import { QUOTATION, sentencesOf } from './text.js';
 
 /** @typedef {import('../types/index.js').Block} Block */
 /** @typedef {import('../types/index.js').Facts} Facts */
@@ -126,6 +126,7 @@ export const STYLE = {
   },
   dashes: fromRadar('dashes'),
   ellipses: fromRadar('ellipses'),
+  quotes: fromRadar('quotes'),
 };
 
 /**
@@ -201,7 +202,37 @@ function isCertain(kind, found, before, after) {
 }
 
 /**
- * Finds what isn't in the writing style: times, dates, abbreviations, dashes, and so on.
+ * Finds typographic apostrophes and quotation marks. The words between two of them are exact and
+ * stay as they are.
+ *
+ * @param {Block} block @returns {Finding[]}
+ */
+function markProblems(block) {
+  const { plain, marks } = block;
+  // With a straight mark inside, a corrected quotation would end too early.
+  const nested = [...plain.matchAll(QUOTATION)].filter(({ 0: found }) => found.slice(1, -1).includes('"'));
+
+  return marks.map((at) => {
+    const mark = plain.charAt(at);
+    const right = STYLE.quotes.write(mark);
+    // A mark alone is hard to find in the text, so the word around it is shown too.
+    const from = at - (/\S*$/.exec(plain.slice(0, at))?.[0].length ?? 0);
+    const to = at + (/^\S*/.exec(plain.slice(at))?.[0].length ?? 0);
+    const isNested = nested.some(({ 0: found, index }) => at === index || at === index + found.length - 1);
+
+    return {
+      kind: 'quotes',
+      from: at,
+      to: at + 1,
+      message: `write ${right} (${right === "'" ? 'U+0027' : 'U+0022'}), not ${mark}: ${shown(block, from, to)}`,
+      ...(isNested ? {} : { fix: { from: at, to: at + 1, text: right } }),
+    };
+  });
+}
+
+/**
+ * Finds what isn't in the writing style: times, dates, abbreviations, dashes, and so on. Only the
+ * marks of `quotes` are the same in every language. All other kinds read English.
  *
  * @param {Block} block
  * @param {Partial<Record<import('../types/index.js').StyleKind, unknown>>} [options]
@@ -210,9 +241,16 @@ function isCertain(kind, found, before, after) {
 export function styleProblems(block, options = {}) {
   /** @type {Finding[]} */
   const findings = [];
-  const kinds = /** @type {import('../types/index.js').StyleKind[]} */ (Object.keys(STYLE));
+  const kinds = /** @type {import('../types/index.js').StyleKind[]} */ (Object.keys(STYLE)).filter(
+    (kind) => options[kind] !== false && (kind === 'quotes' || block.language === 'en'),
+  );
 
-  for (const kind of kinds.filter((one) => options[one] !== false)) {
+  for (const kind of kinds) {
+    if (kind === 'quotes') {
+      findings.push(...markProblems(block).filter(({ from, to }) => !findings.some((other) => other.from < to && from < other.to)));
+      continue;
+    }
+
     const { pattern, write } = STYLE[kind];
 
     for (const { 0: found, index } of block.text.matchAll(pattern)) {
